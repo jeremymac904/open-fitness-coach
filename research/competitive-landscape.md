@@ -17,25 +17,25 @@
 | Platform | Category | Price (US) | Business model | Core strengths | Gaps / criticisms |
 |---|---|---|---|---|---|
 | MyFitnessPal | Calorie/food log | Premium $19.99/mo or $79.99/yr; Premium+ $24.99/mo or $99.99/yr | Freemium subscription + ads | Huge food database, barcode/voice/meal scan (paid), integrations | Ads on free tier; crowdsourced entries can be wrong (anecdotal); barcode scan moved to paid in 2022 |
-| Cronometer | Nutrition (accuracy) | Free (Basic); Gold $10.99/mo or $59.99/yr | Freemium | Curated database, ~95 nutrients, free barcode scanning | Less polished UI (anecdotal); ads on free; no coaching for training |
+| Cronometer | Nutrition (accuracy) | Free (Basic); Gold $10.99/mo or $59.99/yr | Freemium | Curated database, ~95 nutrients, free barcode scanning | Ads and report limits on free tier; no training coaching |
 | MacroFactor | Adaptive nutrition | $11.99/mo, $47.99/6 mo, $71.99/yr; bundle with Workouts $89.99/yr; no free tier | Subscription | Adaptive expenditure algorithm, weekly check-ins, adherence-neutral design | No free tier; closed source |
 | Hevy | Workout log | Free (4 routines, 7 custom exercises, 3 mo history); Pro $2.99/mo, $23.99/yr, $74.99 lifetime | Freemium + lifetime | Clean logging, social, wearables, Hevy Trainer on Pro | Free limits; coaching depth limited |
 | Strong | Workout log | Free (3 routines); PRO about $4.99/mo or $29.99/yr (third-party trackers) | Freemium | Minimal, fast logging | Fewer coaching features |
 | Fitbod | AI workout generator | $15.99/mo or $95.99/yr; 7-day trial | Subscription | Auto-generated sessions by equipment and recovery | Advanced users report repetitive workouts and weak long-term progression logic (anecdotal); no form assessment |
 | RP Hypertrophy | Evidence-informed hypertrophy | $34.99/mo; annual pricing varies (site advertises annual plans, bundle with Diet Coach) | Subscription | Mesocycle structure, volume/RIR-based autoregulation, templates | High price; closed source |
 | JuggernautAI | AI strength programming | $34.99/mo | Subscription | Powerlifting-oriented autoregulated programming | Price; niche to barbell strength |
-| Caliber | Human coaching + app | Group coaching about $19/mo; 1-on-1 starts about $200/mo | Coaching marketplace | Real coaches, check-ins | Cost |
-| Future | Human coaching (Pro; now Future Health Coach) | Pro about $199/mo ($50 first month); Health Coach Core $179/mo, Premium $379/mo | High-ticket coaching | Personal accountability, Apple Watch integration | Cost; coach quality varies (anecdotal) |
-| Ladder | Coach-designed team plans | PRO $29.99/mo or $179.99/yr; higher tiers up to $49.99/mo on App Store | Subscription | Professional programming, in-ear coaching | Cost; plans not individualized in the same way as 1-on-1 |
+| Caliber | Human coaching + app | Group coaching about $19/mo; 1-on-1 starts about $200/mo | Coaching marketplace | Real coaches | Cost |
+| Future | Human coaching (Pro; now Future Health Coach) | Pro about $199/mo ($50 first month); Health Coach Core $179/mo, Premium $379/mo | High-ticket coaching | Personal accountability from a human coach | Cost |
+| Ladder | Coach-designed team plans | PRO $29.99/mo or $179.99/yr; higher tiers up to $49.99/mo on App Store | Subscription | Professional programming, in-ear coaching | Cost; team plans rather than 1-on-1 coaching |
 | Whoop | Wearable + recovery | $199 (One), $239 (Peak), $359 (Life) per year, device included | Hardware-as-membership | Strain/recovery/sleep tracking, AI coach, continuous data | Subscription required; recovery scores can conflict with how users feel (anecdotal) |
 | Oura | Smart ring | Ring $349-$499; membership $5.99/mo or $69.99/yr | Hardware + subscription | Sleep and readiness, comfortable form | Needs membership for full features |
 | Noom | Behavior-change weight loss (+GLP-1 programs) | Med plans start about $79-$149 then higher, billed quarterly (per reviewers) | Subscription + telehealth | Psychology-based lessons, coaching | Cost and billing complaints (anecdotal); weight-loss claims often self-reported |
-| Peloton App | Guided classes | App One $12.99/mo or $129/yr (direct); App+ $28.99/mo or $289.99/yr | Subscription | Production quality, instructors, community | Cost; less individualized |
-| Apple Fitness+ | Guided classes | $9.99/mo or $79.99/yr | Subscription | Apple Watch integration | Apple ecosystem only; less individualization |
+| Peloton App | Guided classes | App One $12.99/mo or $129/yr (direct); App+ $28.99/mo or $289.99/yr | Subscription | Instructor-led classes | Cost; class-based rather than individualized |
+| Apple Fitness+ | Guided classes | $9.99/mo or $79.99/yr | Subscription | Apple Watch integration | Apple-device focused; class-based rather than individualized |
 | Strava | Endurance social | Free; subscription $11.99/mo or $79.99/yr | Freemium | Social, segments, routes | Not strength-focused |
 | Headspace / Calm | Mindfulness | Headspace about $69.99/yr; Calm about $79.99/yr | Subscription | Guided meditation and sleep content | Not linked to training/nutrition data |
-| wger | Open-source fitness | Free, self-host (AGPL-3.0) | Community/donations | Workouts, nutrition, weight tracking, API | UI and coaching intelligence less advanced than paid apps (anecdotal) |
-| Liftosaur | Open-source lifting | Free (AGPL-3.0) | Open source | Scriptable programs, progression logic | Aimed at tech-comfortable users |
+| wger | Open-source fitness | Free, self-host (AGPL-3.0) | Community/donations | Workouts, nutrition, weight tracking, API | No built-in adaptive coaching engine that we could verify; evaluate directly |
+| Liftosaur | Open-source lifting | Free (AGPL-3.0) | Open source | Scriptable programs, progression logic | Scriptable programs; learning curve is likely for non-technical users (our inference) |
 
 ## Notes by category
 
