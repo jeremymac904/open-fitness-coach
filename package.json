@@ -13,7 +13,9 @@
     "apps/*"
   ],
   "scripts": {
+    "dev": "npm run dev --workspace @ofc/web",
     "build": "npm run build --workspaces --if-present",
+    "preview": "npm run preview --workspace @ofc/web",
     "test": "npm run test --workspaces --if-present",
     "test:watch": "npm run test:watch --workspace @ofc/core",
     "lint": "eslint .",

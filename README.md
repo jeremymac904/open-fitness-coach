@@ -26,6 +26,8 @@ The research behind that claim is in [`research/competitive-landscape.md`](resea
 | [`prompts/`](prompts/) | System prompts that turn any capable LLM into the coach, built from the knowledge base. |
 | [`research/`](research/) | Competitive landscape study with cited sources. |
 | [`docs/`](docs/) | The full product build-out plan. |
+| [`packages/core/`](packages/core/) | The coaching engine: pure TypeScript, no UI, works with no AI. |
+| [`apps/web/`](apps/web/) | The local-first PWA: intake, program generator, workout logger, exports, BYO-key coach. |
 
 ## Features (planned) and status
 
@@ -56,6 +58,39 @@ Full detail: [`docs/build-out-plan.md`](docs/build-out-plan.md).
 1. Copy a system prompt from [`prompts/`](prompts/) into any capable chat model.
 2. Answer the intake questions.
 3. Print or import a tracker from [`templates/`](templates/).
+
+## Run the app
+
+Requires Node 22.12 or newer.
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+```
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the web app with hot reload |
+| `npm run build` | Typecheck and build `packages/core` and `apps/web` |
+| `npm run preview` | Serve the production build locally |
+| `npm test` | Run the unit tests (Vitest) |
+| `npm run lint` | ESLint across the monorepo |
+| `npm run format` | Prettier write (`npm run format:check` runs in CI) |
+| `npm run typecheck` | `tsc --noEmit` for every package |
+| `npm run check` | Lint, format check, typecheck, test and build in one go |
+
+### Data and privacy
+
+The app stores everything in IndexedDB in your browser: no account, no server, no
+analytics. The only network requests are the ones you make to the AI provider you
+configure yourself. Your API key stays on the device and is never part of an
+export or a backup.
+
+### Deploying
+
+`npm run build` writes a static site to `apps/web/dist`. It uses relative asset
+paths and hash routing, so the same build works on GitHub Pages (including a
+project subpath), Vercel or Netlify.
 
 ## Contributing
 
