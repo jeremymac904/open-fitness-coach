@@ -91,7 +91,7 @@ export interface CsvIssue {
 
 export type CsvRow = Record<string, string | number | boolean | undefined>;
 
-export interface WorkoutTrackerRow {
+export type WorkoutTrackerRow = {
   date: string;
   session: string;
   exercise: string;
@@ -106,9 +106,9 @@ export interface WorkoutTrackerRow {
   rest_seconds?: number;
   pain_0_10?: number;
   notes?: string;
-}
+};
 
-export interface ProgramRow {
+export type ProgramRow = {
   day: string;
   session: string;
   order: number;
@@ -120,9 +120,9 @@ export interface ProgramRow {
   key_cue: string;
   substitution: string;
   progression_rule: string;
-}
+};
 
-export interface BodyRow {
+export type BodyRow = {
   date: string;
   bodyweight: number;
   unit: WeightUnit;
@@ -135,9 +135,9 @@ export interface BodyRow {
   water_l?: number;
   steps?: number;
   notes?: string;
-}
+};
 
-export interface CheckInRow {
+export type CheckInRow = {
   date: string;
   energy_1_10?: number;
   mood_1_10?: number;
@@ -149,7 +149,7 @@ export interface CheckInRow {
   pain_notes?: string;
   win_of_the_day?: string;
   notes?: string;
-}
+};
 
 /** RFC 4180 style parser: handles quoted fields, doubled quotes, BOM and CRLF. */
 export function parseCsv(text: string): string[][] {
@@ -344,7 +344,7 @@ export function parseWorkoutTracker(csv: string): {
 }
 
 export function serializeWorkoutTracker(rows: WorkoutTrackerRow[]): string {
-  return serializeCsv(WORKOUT_TRACKER_COLUMNS, rows as unknown as CsvRow[]);
+  return serializeCsv(WORKOUT_TRACKER_COLUMNS, rows);
 }
 
 export function setsToTrackerRows(
