@@ -249,6 +249,8 @@ export const WorkoutLogSchema = z.object({
   sessionId: z.string().optional(),
   programId: z.string().optional(),
   notes: z.string().optional(),
+  /** Planned exercise id to the exercise actually used, when the person swapped. */
+  exerciseSwaps: z.record(z.string(), z.string()).optional(),
   readiness: z
     .object({
       sleep: z.number().min(0).max(16).optional(),

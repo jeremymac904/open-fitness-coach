@@ -159,6 +159,14 @@ describe('progression: double progression', () => {
     expect(s.reasons.join(' ')).toMatch(/failure|target RIR/i);
   });
 
+  it('does not add load when the session is incomplete', () => {
+    const partial = makeSessionSets('2026-01-29', [{ load: 150, reps: 12, rir: 2 }]);
+    const s = suggest(partial);
+    expect(s.action).not.toBe('add_load');
+    expect(s.recommendedLoad).toBe(150);
+    expect(s.reasons.join(' ')).toMatch(/of 3 planned working sets/);
+  });
+
   it('derives effort from RPE when RIR was not logged', () => {
     const rpeOnly = makeSessionSets('2026-01-29', [
       { load: 150, reps: 12, rpe: 8 },
