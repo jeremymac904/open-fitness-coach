@@ -48,7 +48,7 @@ Match to training, health, digestion, preference and adherence. There is no sing
 
 ## 6. Fiber, hydration, micronutrients
 
-- Fiber: roughly 25-38 g/day per [Dietary Guidelines for Americans](https://www.dietaryguidelines.gov/), from fruits, vegetables, whole grains, legumes.
+- Fiber: a common target is about 14 g per 1,000 kcal (coaching rule of thumb; see the [Dietary Guidelines for Americans](https://www.dietaryguidelines.gov/) for current guidance), from fruits, vegetables, whole grains, legumes.
 - Water: drink to thirst, check urine color, increase with heat and sweat.
 - Variety covers micronutrients; don't create needless rules.
 
