@@ -36,12 +36,14 @@ The research behind that claim is in [`research/competitive-landscape.md`](resea
 | Coaching knowledge base | Draft v0.1 (this repo) |
 | Spreadsheet/PDF/CSV templates | Draft v0.1 |
 | LLM system prompt | Draft v0.1 |
-| Local-first workout tracker | Planned (MVP) |
-| Program generator (rule-based, optional AI) | Planned (MVP) |
-| Live session mode | Planned (MVP/v1) |
+| Local-first workout tracker | Built (MVP) |
+| Program generator (rule-based, optional AI) | Built (MVP), rules only |
+| Safety gate and red-team suite | Built (MVP) |
+| BYO-key AI coach chat | Built (MVP) |
+| Exports to Sheets/PDF/CSV/JSON | Built (MVP) |
+| Live session mode | Chat mode only (MVP); dedicated in-workout UI planned (v1) |
+| Check-ins and progress reviews | Reviews built (MVP); check-in logging planned (v1) |
 | Nutrition and weight-trend engine | Planned (v1) |
-| Check-ins and progress reviews | Planned (v1) |
-| Exports to Sheets/PDF/CSV | Planned (MVP) |
 | Optional self-hosted sync | Planned (v2) |
 
 ## Roadmap summary
