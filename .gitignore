@@ -18,3 +18,9 @@ build/
 my-data/
 personal/
 *.local.csv
+# Tooling
+coverage/
+.vite/
+dev-dist/
+*.tsbuildinfo
+.tmp-push/
