@@ -1,0 +1,20 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+# Node / Python
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+dist/
+build/
+# Secrets and personal data: never commit these
+.env
+.env.*
+*.key
+my-data/
+personal/
+*.local.csv
