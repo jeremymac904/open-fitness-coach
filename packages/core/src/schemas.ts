@@ -163,6 +163,7 @@ export const ProfileSchema = z.object({
 export const ExerciseSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
+  aliases: z.array(z.string()).optional(),
   pattern: MovementPatternSchema,
   primaryMuscles: z.array(MuscleSchema).min(1),
   secondaryMuscles: z.array(MuscleSchema).default([]),

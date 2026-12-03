@@ -11,3 +11,7 @@ export * from './fatigue.js';
 export * from './history.js';
 export * from './review.js';
 export * from './safety.js';
+export * from './programs/exercises.js';
+export * from './programs/generator.js';
+export * from './programs/markdown.js';
+export * from './programs/seeds.js';
