@@ -1,0 +1,4 @@
+date,bodyweight,unit,weigh_in_conditions,calories,protein_g,carbs_g,fat_g,fiber_g,water_l,steps,notes
+2026-01-05,175.0,lb,morning after bathroom,2480,158,270,78,28,2.5,8200,EXAMPLE ROW - made-up data
+2026-01-06,175.6,lb,morning after bathroom,2510,162,280,76,30,2.8,9100,EXAMPLE ROW - made-up data
+2026-01-07,174.8,lb,morning after bathroom,2400,155,255,80,26,2.2,7500,EXAMPLE ROW - made-up data

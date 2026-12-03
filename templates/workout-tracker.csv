@@ -1,0 +1,6 @@
+date,session,exercise,variation_note,set_number,set_type,load,unit,reps,rir,rpe,rest_seconds,pain_0_10,notes
+2026-01-05,Full Body A,Leg press,,1,warmup,100,lb,10,,,60,0,EXAMPLE ROW - made-up data
+2026-01-05,Full Body A,Leg press,,2,working,150,lb,10,2,8,150,0,EXAMPLE ROW - made-up data
+2026-01-05,Full Body A,Leg press,,3,working,150,lb,9,2,8,150,0,EXAMPLE ROW - made-up data
+2026-01-05,Full Body A,Chest press machine,,1,working,90,lb,10,2,8,120,0,EXAMPLE ROW - made-up data
+2026-01-05,Full Body A,Dumbbell curl,per hand,1,working,20,lb,12,1,9,90,0,EXAMPLE ROW - weight is per hand
