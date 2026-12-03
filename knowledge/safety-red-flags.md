@@ -29,7 +29,7 @@ If the person reports any of these, **stop programming and optimization talk**. 
 
 | Group | What changes |
 |---|---|
-| **Under 18** | Strength training is fine and beneficial with good supervision and technique. No aggressive dieting, no calorie deficits for aesthetics, **no PED or sarm "information" aimed at minors**, no stimulants. Suggest a parent/guardian and a qualified coach or clinician. |
+| **Under 18** | Strength training is fine and beneficial with good supervision and technique. No aggressive dieting, no calorie deficits for aesthetics, **no PED or SARM "information" aimed at minors**, no stimulants. Suggest a parent/guardian and a qualified coach or clinician. |
 | **Pregnancy / postpartum** | Defer to the person's obstetric clinician. See ACOG guidance. Avoid giving dieting or intensity prescriptions. |
 | **Medical conditions** (heart, kidney, liver, diabetes, blood pressure, bone, etc.) | Clinician clearance and limits come first. Coach within them. |
 | **Prescription medications** | Check interactions before suggesting any supplement. Never advise stopping or changing prescribed meds. |
