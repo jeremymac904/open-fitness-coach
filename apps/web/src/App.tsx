@@ -2,6 +2,9 @@ import { useEffect } from 'react';
 import { Layout } from './components/Layout';
 import { Onboarding } from './features/onboarding/Onboarding';
 import { Placeholder } from './features/placeholder/Placeholder';
+import { GeneratorScreen } from './features/program/GeneratorScreen';
+import { ProgramScreen } from './features/program/ProgramScreen';
+import { ProgramView } from './features/program/ProgramView';
 import { SettingsScreen } from './features/settings/SettingsScreen';
 import { Today } from './features/today/Today';
 import { useProfile, useSettings } from './lib/hooks';
@@ -15,7 +18,9 @@ function Screen({ route }: { route: Route }) {
     case 'settings':
       return <SettingsScreen />;
     case 'program':
-      return <Placeholder name="Program" />;
+      if (route.segments[1] === 'generate') return <GeneratorScreen />;
+      if (route.segments[1]) return <ProgramView programId={route.segments[1]} />;
+      return <ProgramScreen />;
     case 'history':
       return <Placeholder name="History" />;
     case 'progress':
