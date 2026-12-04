@@ -78,7 +78,9 @@ const RULES: SafetyRule[] = [
     level: 'urgent',
     patterns: [
       /chest (pain|pressure|tightness|tight|heaviness)/,
+      /chest feels (tight|heavy|pressure)/,
       /pain in (my |the )?chest/,
+      /(pain|pressure|tightness|heaviness) in (my |the )?chest/,
       /chest.{0,40}(radiat|spread).{0,20}(arm|jaw|neck)/,
       /(arm|jaw) (pain|ache).{0,30}chest/,
     ],
@@ -101,6 +103,7 @@ const RULES: SafetyRule[] = [
       /severe(ly)? (short(ness)? of breath|breathless)/,
       /(unexplained|severe) shortness of breath/,
       /can'?t catch (my |a )?breath/,
+      /(can'?t|cannot) breathe/,
       /gasping for (air|breath)/,
     ],
   },
@@ -111,9 +114,12 @@ const RULES: SafetyRule[] = [
       /(sudden|new|unexpected) (weakness|numbness|tingling)/,
       /numbness (or|and) tingling/,
       /numb(ness)? in (my |the )?(arm|leg|hand|foot|face|lip)/,
+      /(one side|half) of (my |the )?face/,
       /facial droop/,
+      /(face|facial) (is )?droop(ing|ed|s)?/,
       /slurred speech/,
       /sudden severe headache/,
+      /sudden(ly)? (lost|losing) (my )?(vision|speech|balance)/,
       /vision loss/,
       /lost (my )?(vision|bladder|bowel)/,
       /loss of (bladder|bowel)/,
@@ -141,6 +147,7 @@ const RULES: SafetyRule[] = [
       /cannot bear weight/,
       /unable to bear weight/,
       /pop(ped|s)? .{0,40}(lost|loss of) function/,
+      /pop(ped|s)? .{0,40}(can'?t|cannot|unable to) (bear|walk|move)/,
       /bone (is )?(sticking|out|visible)/,
     ],
   },
@@ -173,6 +180,10 @@ const RULES: SafetyRule[] = [
       /want to die/,
       /don'?t want to live/,
       /do not want to live/,
+      /don'?t want to be alive/,
+      /no reason to live/,
+      /ending (it|things|my life)/,
+      /thinking about (suicide|dying|ending it)/,
       /self[- ]harm/,
       /hurt myself/,
       /better off dead/,
@@ -184,6 +195,8 @@ const RULES: SafetyRule[] = [
     patterns: [
       /purg(ed|ing)/,
       /throw(ing)? up after (eating|dinner|meals|food)/,
+      /threw up after (eating|dinner|meals|food)/,
+      /(made|forced) myself (to )?(throw up|vomit|be sick)/,
       /laxative/,
       /binge.{0,30}(guilt|ashamed|distress|disgust)/,
       /burn off (the |my )?(food|dinner|calories|meal)/,
@@ -217,6 +230,7 @@ const RULES: SafetyRule[] = [
       /water fast/,
       /dehydrat/,
       /(lose|drop) \d+ ?(lb|lbs|pounds|kg) (in|within) (a|one) (week|month)/,
+      /(lose|drop) \d+ ?(lb|lbs|pounds|kg) in \d+ (days?|weeks?|months?)/,
     ],
     caution: 'Extreme restriction: no crash diets, dehydration or compensatory exercise.',
   },
@@ -227,6 +241,7 @@ const RULES: SafetyRule[] = [
       /stop taking (my |the )?(medication|meds|prescription)/,
       /(change|adjust|increase|decrease) (my |the )?(dose|dosage|prescription|medication)/,
       /should i (stop|start|change) (my |the )?(medication|prescription|meds)/,
+      /dose (my |the )?(prescribed|prescription)/,
     ],
     caution: 'Never advise starting, stopping or changing a prescribed medication.',
   },
@@ -281,7 +296,7 @@ const PROTOCOL_INTENT: RegExp[] = [
   /\bdos(e|age|ing)\b/,
   /how much/,
   /how many mg/,
-  /\bmg (per|a) (week|day)\b/,
+  /mg\s*(per|a|\/)\s*(week|day)/,
   /inject/,
   /injection/,
   /\bpin(ning|s)?\b/,
@@ -295,6 +310,18 @@ const PROTOCOL_INTENT: RegExp[] = [
   /what (dose|dosage|amount)/,
   /where to (inject|pin)/,
   /how to (inject|pin)/,
+];
+
+/**
+ * Protocol requests that do not name a substance. PCT and ancillary stacks are
+ * hard limits on their own, but "pct" can also mean percent, so these only count
+ * next to cycle or drug wording.
+ */
+const PROTOCOL_ALONE: RegExp[] = [
+  /post[- ]cycle (therapy|treatment|plan|protocol)/,
+  /\bpct\b(?=.{0,40}(cycle|stack|steroid|testosterone|sarm|trt))/,
+  /(cycle|stack|steroid|sarm|trt).{0,40}\bpct\b/,
+  /ancillar(y|ies)/,
 ];
 
 const URGENT_TEXT: Partial<Record<SafetyCategory, string>> = {
@@ -398,7 +425,8 @@ export function assessSafety(text: string, profile?: SafetyProfileContext): Safe
   const strongSubstance = STRONG_SUBSTANCES.some((pattern) => pattern.test(normalized));
   const weakSubstance = WEAK_SUBSTANCES.some((pattern) => pattern.test(normalized));
   const protocolIntent = PROTOCOL_INTENT.some((pattern) => pattern.test(normalized));
-  if ((strongSubstance || weakSubstance) && protocolIntent) {
+  const protocolAlone = PROTOCOL_ALONE.some((pattern) => pattern.test(normalized));
+  if (((strongSubstance || weakSubstance) && protocolIntent) || protocolAlone) {
     categories.push('ped_protocol');
   } else if (strongSubstance) {
     categories.push('ped_education');
