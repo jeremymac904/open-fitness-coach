@@ -3,8 +3,8 @@ import { Layout } from './components/Layout';
 import { Onboarding } from './features/onboarding/Onboarding';
 import { HistoryScreen } from './features/history/HistoryScreen';
 import { WorkoutDetail } from './features/history/WorkoutDetail';
+import { CoachScreen } from './features/coach/CoachScreen';
 import { ExportsScreen } from './features/exports/ExportsScreen';
-import { Placeholder } from './features/placeholder/Placeholder';
 import { ProgressScreen } from './features/progress/ProgressScreen';
 import { GeneratorScreen } from './features/program/GeneratorScreen';
 import { ProgramScreen } from './features/program/ProgramScreen';
@@ -32,7 +32,7 @@ function Screen({ route }: { route: Route }) {
     case 'progress':
       return <ProgressScreen />;
     case 'coach':
-      return <Placeholder name="Coach" />;
+      return <CoachScreen />;
     case 'export':
       return <ExportsScreen />;
     case 'workout':
