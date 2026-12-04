@@ -3,6 +3,7 @@ import { Layout } from './components/Layout';
 import { Onboarding } from './features/onboarding/Onboarding';
 import { HistoryScreen } from './features/history/HistoryScreen';
 import { WorkoutDetail } from './features/history/WorkoutDetail';
+import { ExportsScreen } from './features/exports/ExportsScreen';
 import { Placeholder } from './features/placeholder/Placeholder';
 import { ProgressScreen } from './features/progress/ProgressScreen';
 import { GeneratorScreen } from './features/program/GeneratorScreen';
@@ -33,7 +34,7 @@ function Screen({ route }: { route: Route }) {
     case 'coach':
       return <Placeholder name="Coach" />;
     case 'export':
-      return <Placeholder name="Export and import" />;
+      return <ExportsScreen />;
     case 'workout':
       return route.segments[1] ? <WorkoutScreen logId={route.segments[1]} /> : <Today />;
     default:
