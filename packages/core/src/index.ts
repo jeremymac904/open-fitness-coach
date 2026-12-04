@@ -15,3 +15,6 @@ export * from './programs/exercises.js';
 export * from './programs/generator.js';
 export * from './programs/markdown.js';
 export * from './programs/seeds.js';
+export * from './csv.js';
+export * from './backup.js';
+export * from './printable.js';
