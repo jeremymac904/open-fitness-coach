@@ -127,7 +127,10 @@ export function NumberStepper({
   };
   return (
     <div className="space-y-1">
-      <span className="block text-xs text-steel">{label}</span>
+      <span className="block text-xs text-steel">
+        {label}
+        {unit ? ` (${unit})` : ''}
+      </span>
       <div className="flex items-stretch gap-1">
         <button
           type="button"
@@ -149,11 +152,6 @@ export function NumberStepper({
             }}
             className="num h-11 w-full rounded-lg border border-line bg-paper px-2 text-center text-base"
           />
-          {unit ? (
-            <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-xs text-steel">
-              {unit}
-            </span>
-          ) : null}
         </div>
         <button
           type="button"

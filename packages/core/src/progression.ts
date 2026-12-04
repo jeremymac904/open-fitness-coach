@@ -453,6 +453,12 @@ export function suggestLoad(input: SuggestLoadInput): LoadSuggestion {
     ]);
   }
 
+  if (allAtTop && last.sets.length < planned.workingSets) {
+    return hold('hold_add_reps', [
+      `Every logged set hit the top of the range (${planned.repMax}), but only ${last.sets.length} of ${planned.workingSets} planned working sets were logged. Hold the load until a full session is on record.`,
+    ]);
+  }
+
   if (allAtTop) {
     const bigJump = delta !== undefined && delta >= 2;
     const jump = bigJump ? incrementOptions(unit, kind).max : defaultIncrement(unit, kind);

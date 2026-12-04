@@ -1,12 +1,16 @@
 import { useEffect } from 'react';
 import { Layout } from './components/Layout';
 import { Onboarding } from './features/onboarding/Onboarding';
+import { HistoryScreen } from './features/history/HistoryScreen';
+import { WorkoutDetail } from './features/history/WorkoutDetail';
 import { Placeholder } from './features/placeholder/Placeholder';
+import { ProgressScreen } from './features/progress/ProgressScreen';
 import { GeneratorScreen } from './features/program/GeneratorScreen';
 import { ProgramScreen } from './features/program/ProgramScreen';
 import { ProgramView } from './features/program/ProgramView';
 import { SettingsScreen } from './features/settings/SettingsScreen';
 import { Today } from './features/today/Today';
+import { WorkoutScreen } from './features/workout/WorkoutScreen';
 import { useProfile, useSettings } from './lib/hooks';
 import { ensureSettings } from './lib/repo';
 import { useRouter, type Route } from './lib/router';
@@ -22,15 +26,16 @@ function Screen({ route }: { route: Route }) {
       if (route.segments[1]) return <ProgramView programId={route.segments[1]} />;
       return <ProgramScreen />;
     case 'history':
-      return <Placeholder name="History" />;
+      if (route.segments[1]) return <WorkoutDetail logId={route.segments[1]} />;
+      return <HistoryScreen />;
     case 'progress':
-      return <Placeholder name="Progress" />;
+      return <ProgressScreen />;
     case 'coach':
       return <Placeholder name="Coach" />;
     case 'export':
       return <Placeholder name="Export and import" />;
     case 'workout':
-      return <Placeholder name="Workout" />;
+      return route.segments[1] ? <WorkoutScreen logId={route.segments[1]} /> : <Today />;
     default:
       return <Today />;
   }
