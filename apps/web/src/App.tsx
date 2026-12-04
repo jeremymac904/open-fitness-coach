@@ -1,0 +1,60 @@
+import { useEffect } from 'react';
+import { Layout } from './components/Layout';
+import { Onboarding } from './features/onboarding/Onboarding';
+import { Placeholder } from './features/placeholder/Placeholder';
+import { SettingsScreen } from './features/settings/SettingsScreen';
+import { Today } from './features/today/Today';
+import { useProfile, useSettings } from './lib/hooks';
+import { ensureSettings } from './lib/repo';
+import { useRouter, type Route } from './lib/router';
+
+function Screen({ route }: { route: Route }) {
+  switch (route.segments[0]) {
+    case 'today':
+      return <Today />;
+    case 'settings':
+      return <SettingsScreen />;
+    case 'program':
+      return <Placeholder name="Program" />;
+    case 'history':
+      return <Placeholder name="History" />;
+    case 'progress':
+      return <Placeholder name="Progress" />;
+    case 'coach':
+      return <Placeholder name="Coach" />;
+    case 'export':
+      return <Placeholder name="Export and import" />;
+    case 'workout':
+      return <Placeholder name="Workout" />;
+    default:
+      return <Today />;
+  }
+}
+
+export default function App() {
+  const { route } = useRouter();
+  const settings = useSettings();
+  const profile = useProfile();
+
+  useEffect(() => {
+    void ensureSettings();
+  }, []);
+
+  if (!settings || profile === undefined) {
+    return (
+      <div className="flex min-h-dvh items-center justify-center">
+        <p className="text-sm text-steel">Loading…</p>
+      </div>
+    );
+  }
+
+  if (profile === null || !profile.onboarding.completed) {
+    return <Onboarding settings={settings} existing={profile} />;
+  }
+
+  return (
+    <Layout>
+      <Screen route={route} />
+    </Layout>
+  );
+}

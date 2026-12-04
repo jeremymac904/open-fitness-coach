@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Open Fitness Coach">
+  <rect width="512" height="512" fill="#171A1F" />
+  <rect x="144" y="288" width="48" height="96" rx="12" fill="#F5F3EE" />
+  <rect x="232" y="240" width="48" height="144" rx="12" fill="#F5F3EE" />
+  <rect x="320" y="160" width="48" height="224" rx="12" fill="#D6452B" />
+</svg>

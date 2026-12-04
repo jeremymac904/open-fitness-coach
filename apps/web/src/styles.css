@@ -1,0 +1,61 @@
+@import 'tailwindcss';
+
+/*
+ * Logbook tokens. No web fonts: the app has to work offline with no
+ * third-party requests, so the type system is built from system stacks.
+ * Numbers use a monospace face with tabular figures so loads and reps line up
+ * the way they do on a printed log card.
+ */
+@theme {
+  --color-chalk: #f5f3ee;
+  --color-paper: #ffffff;
+  --color-iron: #171a1f;
+  --color-steel: #5f6873;
+  --color-line: #ddd8ce;
+  --color-signal: #d6452b;
+  --color-rest: #2e6f5e;
+  --color-warn: #8a5a00;
+
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', 'Roboto Mono', Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-chalk);
+    color: var(--color-iron);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-steel);
+}
